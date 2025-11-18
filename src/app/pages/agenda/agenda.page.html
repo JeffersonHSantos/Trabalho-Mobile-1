@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Agenda</ion-title>
+    <ion-buttons slot="end">
+  <ion-button routerLink="/dashboard">
+    Dashboard
+  </ion-button>
+</ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Novo Agendamento</h2>
+
+  <ion-item>
+    <ion-label position="stacked">Paciente</ion-label>
+    <ion-select [(ngModel)]="novo.pacienteId">
+      <ion-select-option *ngFor="let u of usuarios" [value]="u.id">
+        {{u.firstName}} {{u.lastName}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Data e Hora</ion-label>
+    <ion-input type="datetime-local" [(ngModel)]="novo.datetime"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Endereço</ion-label>
+    <ion-input [(ngModel)]="novo.endereco"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Observação</ion-label>
+    <ion-textarea [(ngModel)]="novo.observacao"></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="full" class="ion-margin-top" (click)="criar()">
+    Criar Agendamento
+  </ion-button>
+
+  <h2 class="ion-margin-top">Agendamentos</h2>
+
+  <ion-list>
+    <ion-item *ngFor="let a of agendamentos">
+      <ion-label>
+        <h2>{{ nomePaciente(a.pacienteId) }}</h2>
+        <p><strong>Data:</strong> {{ a.datetime }}</p>
+        <p><strong>Endereço:</strong> {{ a.endereco }}</p>
+        <p><strong>Status:</strong> {{ a.status }}</p>
+      </ion-label>
+
+      <ion-buttons slot="end">
+
+        <ion-button size="small" (click)="mudarStatus(a.id, 'atendido')">
+          Atendido
+        </ion-button>
+
+        <ion-button size="small" (click)="mudarStatus(a.id, 'transferido')">
+          Transferido
+        </ion-button>
+
+        <ion-button size="small" color="danger" (click)="mudarStatus(a.id, 'cancelado')">
+          Cancelar
+        </ion-button>
+
+      </ion-buttons>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>

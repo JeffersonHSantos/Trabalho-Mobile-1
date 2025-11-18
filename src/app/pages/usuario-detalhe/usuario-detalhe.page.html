@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Editar Usuário</ion-title>
+    <ion-buttons slot="end">
+  <ion-button routerLink="/dashboard">
+    Dashboard
+  </ion-button>
+</ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="full" color="success" (click)="salvar()">
+    Salvar Alterações
+  </ion-button>
+
+  <ion-list>
+
+    <ion-item>
+      <ion-label position="stacked">ID</ion-label>
+      <ion-input [(ngModel)]="user.id" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Primeiro Nome</ion-label>
+      <ion-input [(ngModel)]="user.firstName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Sobrenome</ion-label>
+      <ion-input [(ngModel)]="user.lastName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input [(ngModel)]="user.email" type="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Usuário (username)</ion-label>
+      <ion-input [(ngModel)]="user.username"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Senha</ion-label>
+      <ion-input [(ngModel)]="user.password" type="password"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Data de Nascimento</ion-label>
+      <ion-input [(ngModel)]="user.birthDate" type="date"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tipo Sanguíneo</ion-label>
+      <ion-input [(ngModel)]="user.bloodGroup"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Altura (cm)</ion-label>
+      <ion-input [(ngModel)]="user.height" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Peso (kg)</ion-label>
+      <ion-input [(ngModel)]="user.weight" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Endereço Completo</ion-label>
+      <ion-textarea [(ngModel)]="user.address.address"></ion-textarea>
+    </ion-item>
+
+  </ion-list>
+
+  
+
+</ion-content>
